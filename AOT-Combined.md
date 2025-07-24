@@ -1,6 +1,6 @@
 ## CREATE AOT PACKAGED AND UNPACKAGED INSTALLATION FILES
 
-Notably, you won't use the publish or packagage and publish wizards.  There are no .pubxmls.
+Notably, you won't use the publish or package and publish wizards.  There are no .pubxmls.
 
 1) This project debugs in unpackaged mode, but you can still create AOT packaged and AOT unpackaged installers.  
     The benefit of debugging in unpackaged mode is that you don't have to worry about the debug app package being installed
