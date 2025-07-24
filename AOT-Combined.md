@@ -61,7 +61,7 @@ Installers
 
 ----------------------------------------------------------
 
-###PUBLISHING AS PACKAGED
+### PUBLISHING AS PACKAGED
 You get an .msix installer and other files.
 
 1) The Windows App Runtime is included in the installer files and it will install it if needed.
