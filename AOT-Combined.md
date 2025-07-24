@@ -107,9 +107,13 @@ Installers
 6) For fun, zip the folder.  It's only 28 MB.
 7) run the .msix to install, then find out where it installed on your system by entering in Powershell: 
     
-    `Get-AppxPackage | Select-Object Name, PackageFullName, InstallLocation`
+```powershell
+# Developer PowerShell 2022
+Get-AppxPackage | Select-Object Name, PackageFullName, InstallLocation
 
-    >>AOTCombined  AOTCombined_1.0.0.0_x64__et3p35edsb9cp  C:\Program Files\WindowsApps\AOTCombined_1.0.0.0_x64__et3p35edsb9cp
+>> AOTCombined  AOTCombined_1.0.0.0_x64__et3p35edsb9cp  C:\Program Files\WindowsApps\AOTCombined_1.0.0.0_x64__et3p35edsb9cp
+```
+
 
 8) Open the folder in dotPeek and you will it's unmanaged, which is what we want by using AOT.
 10) Open the folder in file explorer to see what it installed.  Double-clicking the won't launch it though.
