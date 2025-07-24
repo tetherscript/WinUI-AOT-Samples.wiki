@@ -29,7 +29,8 @@ You get an .exe and some other files.
     Have your installer app to install this redistributable before runnning the app.
 2) Update your Version in the .csproj.  It won't increment it automatically.
 3) Run this in the project folder in 'Developer Powershell for VS 2022':
-<pre> ```
+```powershell
+# PowerShell 7+ or Windows PowerShell
 Clear`
 msbuild .\AOTCombined.csproj `
   /t:Clean,Publish `
