@@ -1,4 +1,4 @@
-#CREATE AOT PACKAGED AND UNPACKAGED INSTALLATION FILES
+## CREATE AOT PACKAGED AND UNPACKAGED INSTALLATION FILES
 
 Notably, you won't use the publish or packagage and publish wizards.  There are no .pubxmls.
 
@@ -13,14 +13,15 @@ Notably, you won't use the publish or packagage and publish wizards.  There are 
 
 ----------------------------------------------------------
 
-#DEBUGGING
+### DEBUGGING
 1) You can debug like usual as it builds a non-AOT AOTCombined.exe in bin\x64\Debug\net8.0-windows10.0.22621.0\win-x64.
     You can double-click it and it runs.  But it can be decompiled back to source. Copy the AOTSampleUnpackaged.exe and AOTSampleUnpackaged.dll
     To it's own folder and check it in dotpeek.  If you don't copy it to it's own folder, dotPeek crashes.
 
 ----------------------------------------------------------
 
-#PUBLISHING AS UNPACKAGED - You get an .exe and some other files.
+### PUBLISHING AS UNPACKAGED
+You get an .exe and some other files.
 
 1) You'll need to install the WindowsAppRuntimeInstall-x64.exe before running the app.
     https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/downloads
@@ -58,13 +59,10 @@ Installers
 4) Take a look at that AOTCombined.exe in dotPeek.  It's unmanaged, which is what we want by using AOT.
 5) Those are all the files you need to install your AOTCombined on another PC. 
 
-
-
 ----------------------------------------------------------
 
-
-
-#PUBLISHING AS PACKAGED - You get an .msix installer and other files.
+###PUBLISHING AS PACKAGED
+You get an .msix installer and other files.
 
 1) The Windows App Runtime is included in the installer files and it will install it if needed.
 2) Update your Identity.Version in Package.appmanifest.  It won't increment it automatically.
