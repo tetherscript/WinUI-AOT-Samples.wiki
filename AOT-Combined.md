@@ -42,7 +42,8 @@ msbuild .\AOTCombined.csproj `
   /fileLogger `
   "/flp:LogFile=Installers\Unpackaged\publish.log;Verbosity=normal"`
 Remove-Item -Path ".\Installers\Unpackaged\win-x64\*.pdb" -Recurse -Force`
-``` </pre>
+```
+
 Resulting in
 
 Installers
