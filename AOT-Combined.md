@@ -30,8 +30,8 @@ You get an .exe and some other files.
 2) Update your Version in the .csproj.  It won't increment it automatically.
 3) Run this in the project folder in 'Developer Powershell for VS 2022':
 ```powershell
-# PowerShell 7+ or Windows PowerShell
-Clear`
+# Developer PowerShell 2022
+Clear `
 msbuild .\AOTCombined.csproj `
   /t:Clean,Publish `
   /p:Configuration=Release `
@@ -66,28 +66,26 @@ You get an .msix installer and other files.
 2) Update your Identity.Version in Package.appmanifest.  It won't increment it automatically.
 3) You'll need to include your certificate thumbprint so it can sign it.
 4) Run this script in the project folder in 'Developer Powershell for VS 2022':
-
-<<< SCRIPT START >>>>
-
-`Clear`
-`msbuild .\AOTCombined.csproj ``
-`/t:Rebuild ``
-`/p:RuntimeIdentifier=win-x64 ``
-`/p:Configuration=Release ``
-`/p:GenerateAppxPackageOnBuild=true ``
-`/p:AppxPackageSigningEnabled=true ``
-`/p:AppxPackageSigningTimestampDigestAlgorithm=SHA512 ``
-`/p:AppxSymbolPackageEnabled=false ``
-`/p:GenerateTestArtifacts=false ``
-`/p:WindowsPackageType=MSIX ``
-`/p:AppxBundle=Never ``
-`/p:PackageCertificateThumbprint="e28b9fae39bfaffc9446555eea029d5bcf49daa0" ``
-`/p:UapAppxPackageBuildMode=SideloadOnly ``
-`/p:AppxPackageDir=".\Installers\Packaged\win-x64\win-x64" ``
-`/fileLogger ``
-`"/fileLoggerParameters:LogFile=.\Installers\Packaged\win-x64\build.log;Verbosity=normal"`
-
-<<< SCRIPT END >>>>
+```powershell
+# Developer PowerShell 2022
+Clear `
+msbuild .\AOTCombined.csproj `
+/t:Rebuild `
+/p:RuntimeIdentifier=win-x64 `
+/p:Configuration=Release `
+/p:GenerateAppxPackageOnBuild=true `
+/p:AppxPackageSigningEnabled=true `
+/p:AppxPackageSigningTimestampDigestAlgorithm=SHA512 `
+/p:AppxSymbolPackageEnabled=false `
+/p:GenerateTestArtifacts=false `
+/p:WindowsPackageType=MSIX `
+/p:AppxBundle=Never `
+/p:PackageCertificateThumbprint="e28b9fae39bfaffc9446555eea029d5bcf49daa0" `
+/p:UapAppxPackageBuildMode=SideloadOnly `
+/p:AppxPackageDir=".\Installers\Packaged\win-x64\win-x64" `
+/fileLogger `
+"/fileLoggerParameters:LogFile=.\Installers\Packaged\win-x64\build.log;Verbosity=normal"
+```
 
 Resulting in
 
