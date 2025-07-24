@@ -32,17 +32,17 @@ You get an .exe and some other files.
 
 <<< SCRIPT START >>>>
 
-Clear
-msbuild .\AOTCombined.csproj `
-  /t:Clean,Publish `
-  /p:Configuration=Release `
-  /p:RuntimeIdentifier=win-x64 `
-  /p:SelfContained=true `
-  /p:PublishDir=Installers\Unpackaged\win-x64\ `
-  /p:TargetFramework=net8.0-windows10.0.22621.0 `
-  /fileLogger `
-  "/flp:LogFile=Installers\Unpackaged\publish.log;Verbosity=normal"
-Remove-Item -Path ".\Installers\Unpackaged\win-x64\*.pdb" -Recurse -Force
+`Clear`
+`msbuild .\AOTCombined.csproj ``
+  `/t:Clean,Publish ``
+  `/p:Configuration=Release ``
+  `/p:RuntimeIdentifier=win-x64 ``
+  `/p:SelfContained=true ``
+  `/p:PublishDir=Installers\Unpackaged\win-x64\ ``
+  `/p:TargetFramework=net8.0-windows10.0.22621.0 ``
+  `/fileLogger ``
+  `"/flp:LogFile=Installers\Unpackaged\publish.log;Verbosity=normal"`
+`Remove-Item -Path ".\Installers\Unpackaged\win-x64\*.pdb" -Recurse -Force`
 
 <<< SCRIPT END >>>>
 
@@ -71,23 +71,23 @@ You get an .msix installer and other files.
 
 <<< SCRIPT START >>>>
 
-Clear
-msbuild .\AOTCombined.csproj `
-/t:Rebuild `
-/p:RuntimeIdentifier=win-x64 `
-/p:Configuration=Release `
-/p:GenerateAppxPackageOnBuild=true `
-/p:AppxPackageSigningEnabled=true `
-/p:AppxPackageSigningTimestampDigestAlgorithm=SHA512 `
-/p:AppxSymbolPackageEnabled=false `
-/p:GenerateTestArtifacts=false `
-/p:WindowsPackageType=MSIX `
-/p:AppxBundle=Never `
-/p:PackageCertificateThumbprint="e28b9fae39bfaffc9446555eea029d5bcf49daa0" `
-/p:UapAppxPackageBuildMode=SideloadOnly `
-/p:AppxPackageDir=".\Installers\Packaged\win-x64\win-x64" `
-/fileLogger `
-"/fileLoggerParameters:LogFile=.\Installers\Packaged\win-x64\build.log;Verbosity=normal"
+`Clear`
+`msbuild .\AOTCombined.csproj ``
+`/t:Rebuild ``
+`/p:RuntimeIdentifier=win-x64 ``
+`/p:Configuration=Release ``
+`/p:GenerateAppxPackageOnBuild=true ``
+`/p:AppxPackageSigningEnabled=true ``
+`/p:AppxPackageSigningTimestampDigestAlgorithm=SHA512 ``
+`/p:AppxSymbolPackageEnabled=false ``
+`/p:GenerateTestArtifacts=false ``
+`/p:WindowsPackageType=MSIX ``
+`/p:AppxBundle=Never ``
+`/p:PackageCertificateThumbprint="e28b9fae39bfaffc9446555eea029d5bcf49daa0" ``
+`/p:UapAppxPackageBuildMode=SideloadOnly ``
+`/p:AppxPackageDir=".\Installers\Packaged\win-x64\win-x64" ``
+`/fileLogger ``
+`"/fileLoggerParameters:LogFile=.\Installers\Packaged\win-x64\build.log;Verbosity=normal"`
 
 <<< SCRIPT END >>>>
 
@@ -111,7 +111,7 @@ Installers
 6) For fun, zip the folder.  It's only 28 MB.
 7) run the .msix to install, then find out where it installed on your system by entering in Powershell: 
     
-    Get-AppxPackage | Select-Object Name, PackageFullName, InstallLocation
+    `Get-AppxPackage | Select-Object Name, PackageFullName, InstallLocation`
 
     >>AOTCombined  AOTCombined_1.0.0.0_x64__et3p35edsb9cp  C:\Program Files\WindowsApps\AOTCombined_1.0.0.0_x64__et3p35edsb9cp
 
