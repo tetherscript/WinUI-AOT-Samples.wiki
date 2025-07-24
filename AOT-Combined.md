@@ -29,8 +29,6 @@ You get an .exe and some other files.
     Have your installer app to install this redistributable before runnning the app.
 2) Update your Version in the .csproj.  It won't increment it automatically.
 3) Run this in the project folder in 'Developer Powershell for VS 2022':
-
-<<< SCRIPT START >>>>
 <pre> ```
 Clear`
 msbuild .\AOTCombined.csproj `
@@ -44,8 +42,6 @@ msbuild .\AOTCombined.csproj `
   "/flp:LogFile=Installers\Unpackaged\publish.log;Verbosity=normal"`
 Remove-Item -Path ".\Installers\Unpackaged\win-x64\*.pdb" -Recurse -Force`
 ``` </pre>
-<<< SCRIPT END >>>>
-
 Resulting in
 
 Installers
