@@ -31,19 +31,19 @@ You get an .exe and some other files.
 3) Run this in the project folder in 'Developer Powershell for VS 2022':
 
 <<< SCRIPT START >>>>
-
-`Clear`
-`msbuild .\AOTCombined.csproj ``
-  `/t:Clean,Publish ``
-  `/p:Configuration=Release ``
-  `/p:RuntimeIdentifier=win-x64 ``
-  `/p:SelfContained=true ``
-  `/p:PublishDir=Installers\Unpackaged\win-x64\ ``
-  `/p:TargetFramework=net8.0-windows10.0.22621.0 ``
-  `/fileLogger ``
-  `"/flp:LogFile=Installers\Unpackaged\publish.log;Verbosity=normal"`
-`Remove-Item -Path ".\Installers\Unpackaged\win-x64\*.pdb" -Recurse -Force`
-
+<pre> ```
+Clear`
+msbuild .\AOTCombined.csproj `
+  /t:Clean,Publish `
+  /p:Configuration=Release `
+  /p:RuntimeIdentifier=win-x64 `
+  /p:SelfContained=true `
+  /p:PublishDir=Installers\Unpackaged\win-x64\ `
+  /p:TargetFramework=net8.0-windows10.0.22621.0 `
+  /fileLogger `
+  "/flp:LogFile=Installers\Unpackaged\publish.log;Verbosity=normal"`
+Remove-Item -Path ".\Installers\Unpackaged\win-x64\*.pdb" -Recurse -Force`
+``` </pre>
 <<< SCRIPT END >>>>
 
 Resulting in
